@@ -1,7 +1,10 @@
 # Authentification :+1: 
-Utilisation d'un jeton géré par Spring Security. 
-Lors de la connexion, un token est créé et est renvoyé dans la réponse HTTP pour être stocké dans le "root scope".
-A chaque renvoie de requête HTTP, le token est transmis de nouveau dans le HEADER Http grâce à un interceptor angular.
+Cinématique de l'utilisation d'un jeton géré par Spring Security. 
+Lors de la connexion (méthode logon), un token est créé et est renvoyé dans la réponse HTTP pour être stocké dans le "root scope".
+A chaque renvoie de requête HTTP, le token est transmis de nouveau dans le HEADER ****X-Auth-Token Http grâce à un interceptor angular.
+Un filtre de servlet vérifie la présence du jeton et le valide. La validation passe par un accès à la base avec le username, la date d'expiration et une comparaison de la signature MD5 du jeton. Le jeton est calculé en fonction du username, du password, de la date d'expiration et d'une clé.
 
-Le service d'authentification gère les accès à l'appli pour l'utilisateur.
+Le service d'authentification gère les accès à l'appli pour l'utilisateur. 
+
+
 
