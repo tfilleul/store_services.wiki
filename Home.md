@@ -8,3 +8,5 @@ Sur le Back End, un filtre de servlet vérifie la présence du jeton et le valid
 
 > La signature MD5 du jeton est calculé en fonction du username, du password, de la date d'expiration et d'une clé.
 
+Lors du renvoie d'un code Status 401, le user est automatiquement déconnecté (on vide les éléments du root context) et le context spring security est supprimé.
+Angular intercepte une réponse en erreur (interceptor) et broadcast l'appel à une méthode dans main.js
