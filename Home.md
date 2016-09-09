@@ -1,5 +1,5 @@
 # Authentification :+1: 
-Cinématique de l'utilisation d'un jeton géré par Spring Security. 
+## Cinématique de l'utilisation d'un jeton géré par Spring Security. 
 Lors de la connexion (méthode logon), un token est créé et est renvoyé dans la réponse HTTP pour être stocké dans le "root scope".
 A chaque renvoie de requête HTTP, le token est transmis de nouveau dans le HEADER `X-Auth-Token` Http grâce à un interceptor angular.
 
